@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  # FantasyNerds microservice
+  fantasynerds-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fantasynerds-service
+    ports:
+      - "8005:8005"
+    environment:
+      - FLASK_APP=app.main:create_app
+      - FLASK_ENV=development
+      - APP_PORT=8005
+      - APP_HOST=0.0.0.0
+      - FANTASYNERDS_API_KEY=N6CBJDANYZPPTZHMWAVT
+    command: python run.py
